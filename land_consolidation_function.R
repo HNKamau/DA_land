@@ -77,7 +77,6 @@ land_consolidation_function <- function(x, varnames)
   
   
   # C) Farmer  costs  with land consolidation ####
-  
   farmer_one_time_cost <- cost_of_disruption_kes + # Damages on physical assets
     hhupkeep_prior_to_first_payment + # HH income needed to sustain the hh prior 1st payment
     planning_cost # planning cost involves legal fee and the cost of knowledge acquisition
@@ -123,7 +122,9 @@ land_consolidation_function <- function(x, varnames)
     social_cohesion + childhood_benefit
   
   land_consolidation_benefit[1] <-  land_consolidation_benefit[1] + sale_of_hh_items_not_needed
-  
+
+#`adjusted_value_of_assets` and `annual_saved_food_cost` are benefits of the do-nothing option (`status_quo_benefit`) and costs of consolidation (`farmer_recurring_cost`). `production_costs_saved` is a benefit of consolidation (`land_consolidation_benefit`) and the same quantity, `farming_costs`, is a cost of the do-nothing option (`status_quo_cost`). The decision output `net_benefit_lc_kes` is the consolidation NPV minus the do-nothing NPV. The decision therefore includes these items twice by design. `benefit_lc_kes` and `benefit_status_quo_kes` are consequently weighted option values.
+
   
   # E) Calculate net benefit ####
   status_quo_netbenefit <- status_quo_benefit - status_quo_cost
